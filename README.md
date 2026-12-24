@@ -13,7 +13,9 @@
 3. 确认来源和权限，打开 **Tessoa** 插件开关。包中包含 Windows 原生程序，Win顺 可能显示未审核原生插件提示。
 4. 在 Tessoa 打开一个文件夹。呼出 Win顺，输入 `ttab` 并按空格，看到刚才的文件夹即可。
 
-升级时下载新版安装包，按相同步骤覆盖安装。若使用便携版，可在插件设置中指定本机的 `tessoa.exe`。
+使用便携版 Tessoa 时，可在插件设置中指定本机的 `tessoa.exe`。
+
+也可以在 Win顺 的 **设置 → 插件 → 插件库** 搜索 `Tessoa`。如果还没有搜到，请用上面的压缩包安装。两种安装方式使用同一插件 ID `tessoa.winshun`。插件库收录后，在 **设置 → 常规 → 更新** 开启「自动更新插件」，已从压缩包安装的用户无需重装。新版本需要更多权限时，Win顺 会请你确认。也可以下载新版安装包手动覆盖安装。
 
 ## 日常操作
 
@@ -50,6 +52,8 @@
 - 查不到标签页时，请确认 Tessoa 已打开真实目录，两个软件都使用普通权限。看不到右键项时，请只选择主搜索框中的单个文件或文件夹。若按下快捷键没有打开目标，确认文件仍存在且能访问。
 
 ## 开发
+
+[v0.1.0 安装包](https://github.com/Tessoa/WinShun.Plugin.Tessoa/releases/tag/v0.1.0) 对应 [v0.1.0 源码](https://github.com/Tessoa/WinShun.Plugin.Tessoa/tree/v0.1.0)（提交 [`00ff69a`](https://github.com/Tessoa/WinShun.Plugin.Tessoa/commit/00ff69ac20bbfecb5b6930ade4de7e9a44299dd2)）。构建这个版本时请先检出该标签。
 
 Windows x64 需要 Rust MSVC 工具链、Visual Studio C++ 生成工具和 Python 3.10+。在仓库根目录运行以下命令。
 
