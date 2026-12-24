@@ -1,4 +1,4 @@
-# Tessoa for Win顺
+# <picture><source media="(prefers-color-scheme: dark)" srcset="tessoa.dark.png"><img src="tessoa.png" width="32" alt=""></picture> Tessoa for Win顺
 
 用 Win顺 找回 Tessoa 已打开的标签页，或把搜索到的文件夹和文件交给 Tessoa 打开、定位。想让 Win顺 每次都用 Tessoa？装好插件后直接看下方的**场景三**。
 
@@ -75,7 +75,7 @@
 
 ## 开发
 
-[v0.1.0 安装包](https://github.com/Tessoa/WinShun.Plugin.Tessoa/releases/tag/v0.1.0) 对应 [v0.1.0 源码](https://github.com/Tessoa/WinShun.Plugin.Tessoa/tree/v0.1.0)（提交 [`00ff69a`](https://github.com/Tessoa/WinShun.Plugin.Tessoa/commit/00ff69ac20bbfecb5b6930ade4de7e9a44299dd2)）。构建这个版本时请先检出该标签。
+从 [Releases](https://github.com/Tessoa/WinShun.Plugin.Tessoa/releases) 找到要构建的版本，点击版本标签查看对应的源码。请先检出与安装包版本号一致的标签，例如 `git switch --detach v0.1.1`。
 
 Windows x64 需要 Rust MSVC 工具链、Visual Studio C++ 生成工具和 Python 3.10+。在仓库根目录运行以下命令。
 
@@ -88,4 +88,4 @@ python tools/smoke.py
 
 `dist` 目录生成安装包和 `SHA256SUMS.txt`。冒烟测试只检查 JSON-RPC 返回的动作，不执行它们。需要联调时先启动 Tessoa，再运行 `python tools/smoke.py --live`。
 
-代码采用 [MIT 许可证](LICENSE)。图标来自 [Tessoa 的 Listary 插件](https://github.com/Tessoa/Listary.FileAppPlugin.Tessoa)，安装包附第三方许可证。
+代码采用 [MIT 许可证](LICENSE)，安装包附第三方许可证。插件使用 Tessoa 0.35.0 自带的 128 像素图标。Win顺 浅色背景使用墨蓝文件夹（`tessoa.png`），深色背景使用瓷白文件夹（`tessoa.dark.png`）。

@@ -43,7 +43,8 @@ def main():
     if str(Path.home()).lower().encode() in binary.lower():
         raise ValueError("Local home path found in release binary")
 
-    files = {name: Path(name).read_bytes() for name in ["plugin.json", "icon.png", "LICENSE", "README.md"]}
+    assets = ["plugin.json", "tessoa.png", "tessoa.dark.png", "LICENSE", "README.md"]
+    files = {name: Path(name).read_bytes() for name in assets}
     files["THIRD-PARTY-NOTICES.txt"] = "\n\n".join(licenses).encode("utf-8")
     files[exe] = binary
     DIST.mkdir(exist_ok=True)

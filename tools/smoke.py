@@ -26,6 +26,22 @@ def file_action(command, path):
                        "files": [str(path)], "item": {}, "text": ""})
 
 
+def check_icons(archive, manifest):
+    icon = manifest["icon"]
+    assert icon == "tessoa.png"
+    # Win顺 在深色背景下自动加载同目录的 .dark.png。
+    normal = archive.read(icon)
+    dark = archive.read(Path(icon).with_suffix(".dark.png").name)
+    assert normal != dark
+    assert all(data.startswith(b"\x89PNG\r\n\x1a\n") for data in (normal, dark))
+    for command in manifest["commands"]:
+        if "keyword" in command:
+            assert command.get("icon", icon) == icon
+        else:
+            # Win顺 0.99.24 的文件右键菜单只支持内置符号。
+            assert command["icon"].startswith(("ph:", "ph-fill:"))
+
+
 def check(folder, live):
     manifest = json.loads((ROOT / "plugin.json").read_bytes())
     package = ROOT / "dist" / f"{manifest['id']}-{manifest['version']}.wsplugin"
@@ -33,6 +49,7 @@ def check(folder, live):
     with ZipFile(package) as archive:
         assert json.loads(archive.read("plugin.json")) == manifest
         assert manifest["runtime"]["program"] == exe.name
+        check_icons(archive, manifest)
         exe.write_bytes(archive.read(exe.name))
 
     start = ("initialize", {"protocolVersion": "1", "locale": "zh", "settings": {}})
@@ -51,6 +68,9 @@ def check(folder, live):
     assert pasted["items"][0]["data"]["path"] == str(doc)
     assert bad["effects"][0]["type"] == "notify"
     assert tabs["items"] and setup["items"]
+    for result in (tabs, pasted, setup):
+        for item in result["items"]:
+            assert item.get("icon", manifest["icon"]) == manifest["icon"]
     if not live:
         print("Package, JSON-RPC, Unicode paths and invalid input OK")
         return

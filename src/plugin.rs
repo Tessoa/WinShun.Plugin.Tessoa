@@ -76,7 +76,7 @@ impl Plugin {
                     self.tr("复制「打开文件夹」命令", "Copy the open folder command")
                 };
                 json!({"id":if reveal {"reveal"} else {"open"}, "title":title,
-                "subtitle":command, "copy":command, "icon":"ph:copy",
+                "subtitle":command, "copy":command,
                 "actions":[{"id":"copy","title":title,"key":"Enter"}]})
             })
             .collect())
@@ -108,7 +108,6 @@ impl Plugin {
             rows.push(json!({
                 "id":format!("tab-{}-{}-{}", tab.pid,tab.hwnd,tab.id),
                 "title":name, "subtitle":format!("{} {window} · {state} · {}",self.tr("窗口","Window"),tab.path),
-                "icon":if tab.state=='v' {"ph:columns"} else {"ph:folder-open"},
                 "copy":tab.path,
                 "data":{"tab":tab.id.to_string(),"pid":tab.pid,"window":tab.hwnd.to_string(),"path":tab.path},
                 "actions":[
@@ -131,7 +130,7 @@ impl Plugin {
                 let mut rows = Vec::new();
                 if let Some(path) = pasted(input) {
                     rows.push(json!({"id":"path","title":self.tr("打开文件夹或定位文件","Open folder or locate file"),
-                        "subtitle":path,"copy":path,"icon":"icon.png","data":{"path":path},
+                        "subtitle":path,"copy":path,"data":{"path":path},
                         "actions":[{"id":"open","key":"Enter","title":self.tr("用 Tessoa 打开","Open in Tessoa")},
                                    {"id":"here","key":"Ctrl+Enter","title":self.tr("使用当前标签页","Use current tab")}]}));
                 }
@@ -170,7 +169,7 @@ impl Plugin {
         let limit = q["limit"].as_u64().unwrap_or(100).clamp(1, 200) as usize;
         let mut items=self.results(q, limit).unwrap_or_else(|e|vec![json!({
             "id":"help","title":e,"subtitle":self.tr("便携版可在插件设置中指定 tessoa.exe","Choose tessoa.exe in plugin settings for portable installations"),
-            "open":{"url":"winshun:settings"},"icon":"icon.png"})]);
+            "open":{"url":"winshun:settings"}})]);
         items.truncate(limit);
         json!({"items":items,"cache":0,"rerun":0})
     }
