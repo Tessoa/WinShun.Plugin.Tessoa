@@ -9,11 +9,11 @@
 适用于 Windows x64、[Win顺 0.99.24](https://github.com/LingCore/WinShun/releases/latest) 及以上和 Tessoa 0.31.2 及以上。无需安装 Rust、Python 或单独的运行库。
 
 1. 从 Releases 下载 `tessoa.winshun-版本号.wsplugin`，保留文件原样，无需解压。
-2. 打开 **Win顺 → 设置 → 插件 → 已安装 → 从压缩包安装**，选择刚下载的文件。
+2. 打开 **Win顺 → 设置 → 插件 → 已安装 → 添加插件 → 压缩包（.zip / .wsplugin）**，选择刚下载的文件。也可以把它直接拖到「已安装」页。
 3. 确认来源和权限，打开 **Tessoa** 插件开关。包中包含 Windows 原生程序，Win顺 可能显示未审核原生插件提示。
 4. 在 Tessoa 打开一个文件夹。呼出 Win顺，输入 `ttab` 并按空格，看到刚才的文件夹即可。
 
-使用便携版 Tessoa 时，可在插件设置中指定本机的 `tessoa.exe`。
+使用便携版 Tessoa 时，可在插件设置中指定本机的 `tessoa.exe`。详见[安装指南和常见问题](docs/安装指南.md)。
 
 也可以在 Win顺 的 **设置 → 插件 → 插件库** 搜索 `Tessoa`。如果还没有搜到，请用上面的压缩包安装。两种安装方式使用同一插件 ID `tessoa.winshun`。插件库收录后，在 **设置 → 常规 → 更新** 开启「自动更新插件」，已从压缩包安装的用户无需重装。新版本需要更多权限时，Win顺 会请你确认。也可以下载新版安装包手动覆盖安装。
 
